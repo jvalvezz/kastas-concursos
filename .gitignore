@@ -1,0 +1,29 @@
+# ─────────────────────────────────────────────
+#  Kastas Concursos — raiz do repositório
+#  Whitelist: só a pasta do app Next.js vai pra Vercel
+# ─────────────────────────────────────────────
+
+# 1) Ignora tudo
+*
+
+# 2) Mas permite subir em diretórios
+!*/
+
+# 3) Permite apenas a pasta do app (que vai ser Root Directory na Vercel)
+!kastas/
+!kastas/**
+
+# 4) .gitignore em si
+!.gitignore
+
+# 5) Reforço de segurança
+.env
+.env.*
+**/.env
+**/.env.*
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+.vercel
+**/.vercel

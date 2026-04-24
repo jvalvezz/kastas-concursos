@@ -1,0 +1,36 @@
+# ─────────────────────────────────────────────
+#  Kastas Concursos — whitelist
+#  Ignora tudo. Só permite o que a Vercel precisa
+#  pra buildar o app Next.js + Prisma.
+# ─────────────────────────────────────────────
+
+# 1) Ignora tudo por padrão
+*
+
+# 2) Mas permite subir em diretórios
+!*/
+
+# 3) Arquivos de configuração essenciais
+!.gitignore
+!.env.example
+!package.json
+!package-lock.json
+!next.config.js
+!postcss.config.js
+!tailwind.config.ts
+!tsconfig.json
+
+# 4) Código e assets do app
+!src/**
+!public/**
+
+# 5) Prisma (schema + seed)
+!prisma/schema.prisma
+!prisma/seed.ts
+
+# 6) Blindagem — reforço de segurança (caso algo escape pela whitelist)
+.env
+.env.*
+.next/
+node_modules/
+*.tsbuildinfo

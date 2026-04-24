@@ -1,0 +1,416 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────
+   KASTAS — biblioteca clássica × ferramenta moderna
+   ───────────────────────────────────────────────────────── */
+
+:root {
+  --paper: #F4EFE4;
+  --paper-warm: #EBE4D3;
+  --paper-deep: #E0D7C2;
+  --paper-edge: #D9CFB9;
+
+  --ink: #1A1714;
+  --ink-soft: #3D362E;
+  --ink-muted: #6B6358;
+  --ink-faint: #938978;
+
+  --forest: #1E3A2E;
+  --forest-deep: #13261E;
+  --forest-soft: #2F5844;
+  --forest-tint: #E5EAE1;
+
+  --gilt: #B08D3C;
+  --gilt-bright: #D4A84A;
+  --gilt-dark: #8A6E2E;
+
+  --burgundy: #7B1E1F;
+  --burgundy-deep: #5C1616;
+
+  --oxford: #2B4B7A;
+
+  /* fonte pesos */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  /* Render mais nítido pra serifas */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'kern', 'liga', 'calt';
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  /* Textura de papel sutil — grão de fibra */
+  background-image:
+    radial-gradient(rgba(26,23,20,0.018) 1px, transparent 1px),
+    radial-gradient(rgba(26,23,20,0.01) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 2px;
+}
+
+/* Seleção de texto */
+::selection {
+  background: var(--forest);
+  color: var(--paper);
+}
+
+/* ── Scrollbar — fina, discreta, cor de papel ─────────── */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--paper-deep);
+  border: 2px solid var(--paper);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--ink-faint); }
+
+/* ─────────────────────────────────────────────────────────
+   Componentes editoriais
+   ───────────────────────────────────────────────────────── */
+
+/* Hairline — regra tipográfica padrão de jornal */
+.hairline {
+  border-top: 1px solid var(--paper-edge);
+}
+.hairline-ink {
+  border-top: 1px solid var(--ink);
+}
+
+/* Dupla régua — usada no topo de seções formais */
+.rule-double {
+  border-top: 1px solid var(--ink);
+  padding-top: 3px;
+  border-bottom: none;
+  position: relative;
+}
+.rule-double::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: var(--ink);
+}
+
+/* Label mono — o pequeno marcador de seção ou metadata */
+.mono-label {
+  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Índice romano / capítulo */
+.capitular {
+  font-family: var(--font-cormorant), 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--gilt-dark);
+  letter-spacing: 0.04em;
+}
+
+/* Drop cap — primeira letra grande estilo edição clássica */
+.drop-cap::first-letter {
+  font-family: var(--font-cormorant), 'Cormorant Garamond', serif;
+  font-size: 4.8em;
+  font-weight: 500;
+  float: left;
+  line-height: 0.85;
+  padding-right: 0.1em;
+  padding-top: 0.08em;
+  color: var(--forest);
+}
+
+/* Ornamento discreto — divisor centralizado */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--ink-faint);
+  font-family: var(--font-cormorant), serif;
+  font-style: italic;
+}
+.ornament::before, .ornament::after {
+  content: '';
+  flex: 1;
+  max-width: 80px;
+  height: 1px;
+  background: var(--paper-edge);
+}
+
+/* Paper card — a "folha" sobre a mesa */
+.sheet {
+  background: #FAF7EE;
+  border: 1px solid var(--paper-edge);
+  box-shadow: 0 1px 0 rgba(26,23,20,0.04), 0 2px 12px -4px rgba(26,23,20,0.08);
+}
+
+.sheet-flat {
+  background: #FAF7EE;
+  border: 1px solid var(--paper-edge);
+}
+
+/* Card-bordão — borda mais forte, estilo caixa de biblioteca */
+.bordado {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+}
+
+/* Botões editoriais */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  padding: 0.85rem 1.4rem;
+  border-radius: 2px;
+  transition: all 200ms var(--ease-editorial);
+  cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+}
+
+.btn-primary {
+  background: var(--forest);
+  color: var(--paper);
+  border-color: var(--forest);
+}
+.btn-primary:hover {
+  background: var(--forest-deep);
+  border-color: var(--forest-deep);
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.btn-ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-text {
+  background: transparent;
+  color: var(--ink);
+  border-color: transparent;
+  padding: 0.6rem 0;
+  position: relative;
+}
+.btn-text::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 6px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transform: scaleX(1);
+  transition: transform 400ms var(--ease-editorial);
+}
+.btn-text:hover::after {
+  transform-origin: left;
+  transform: scaleX(1);
+}
+
+/* Link editorial — sublinhado sóbrio */
+.link-editorial {
+  color: var(--forest);
+  text-decoration: underline;
+  text-decoration-color: var(--paper-edge);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 300ms;
+}
+.link-editorial:hover {
+  text-decoration-color: var(--gilt);
+}
+
+/* Input editorial — sem caixa arredondada, tipografia presente */
+.field {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--paper-edge);
+  padding: 0.75rem 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-family: inherit;
+  width: 100%;
+  transition: border-color 200ms;
+}
+.field::placeholder {
+  color: var(--ink-faint);
+  font-style: italic;
+  font-family: var(--font-cormorant), serif;
+  font-size: 16px;
+}
+.field:focus {
+  outline: none;
+  border-bottom-color: var(--forest);
+}
+.field-boxed {
+  background: #FAF7EE;
+  border: 1px solid var(--paper-edge);
+  border-radius: 2px;
+  padding: 0.75rem 0.9rem;
+  color: var(--ink);
+  font-size: 14px;
+  font-family: inherit;
+  width: 100%;
+  transition: border-color 200ms, box-shadow 200ms;
+}
+.field-boxed:focus {
+  outline: none;
+  border-color: var(--forest);
+  box-shadow: inset 0 0 0 1px var(--forest);
+}
+
+/* Tag — usada para disciplinas, ano, etc */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--paper-edge);
+  color: var(--ink-muted);
+  background: var(--paper);
+  border-radius: 2px;
+}
+.tag-forest {
+  background: var(--forest);
+  color: var(--paper);
+  border-color: var(--forest);
+}
+.tag-gilt {
+  background: var(--gilt);
+  color: var(--ink);
+  border-color: var(--gilt-dark);
+}
+.tag-burgundy {
+  background: var(--burgundy);
+  color: var(--paper);
+  border-color: var(--burgundy-deep);
+}
+
+/* Carimbo estilo biblioteca */
+.carimbo {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--burgundy);
+  color: var(--burgundy);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  border-radius: 2px;
+}
+
+/* Número grande editorial — kpi cards */
+.numero-grande {
+  font-family: var(--font-cormorant), serif;
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Parágrafo editorial — corpo de texto sério */
+.prose-editorial p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  margin-bottom: 1.25em;
+}
+.prose-editorial p:last-child { margin-bottom: 0; }
+
+/* Título display */
+.display {
+  font-family: var(--font-cormorant), 'Cormorant Garamond', serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* Numeração de canto — tipo pag. 04 de caderno */
+.folio {
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+}
+
+/* Textura cross-hatch sutil — para headers escuros */
+.texture-hatch {
+  background-image:
+    linear-gradient(135deg, transparent 46%, rgba(244,239,228,0.06) 46%, rgba(244,239,228,0.06) 54%, transparent 54%);
+  background-size: 4px 4px;
+}
+
+/* Marca d'água lateral */
+.watermark {
+  font-family: var(--font-cormorant), serif;
+  font-weight: 500;
+  font-size: clamp(8rem, 14vw, 16rem);
+  color: var(--paper-deep);
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Modo escuro (biblioteca à noite) — usado opcionalmente em seções */
+.night {
+  background: var(--forest-deep);
+  color: var(--paper);
+}
+.night .hairline { border-color: rgba(244,239,228,0.14); }
+.night .mono-label { color: rgba(244,239,228,0.55); }
+
+/* Animações sutis */
+.anim-fade-in { animation: fadeIn 500ms var(--ease-editorial) forwards; }
+.anim-slide-up { animation: slideUp 600ms var(--ease-editorial) forwards; }
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Focus visível acessível */
+:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+
+/* Desabilita asks padrão de seletor no date/time (consistência) */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none; margin: 0;
+}
